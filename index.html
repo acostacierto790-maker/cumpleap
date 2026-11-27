@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#5B1FA0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CUMPLEAPP">
+  <title>CUMPLEAPP - VI APSTI</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+</head>
+<body>
+
+<div class="phone">
+  <div class="phone-screen">
+    <div class="notch"></div>
+    <div class="toast" id="toast"></div>
+    <div class="confetti-container" id="confetti"></div>
+
+    <!-- SIDE MENU -->
+    <div class="side-overlay" id="sideOverlay" onclick="toggleMenu()"></div>
+    <div class="side-menu" id="sideMenu">
+      <div class="side-menu-header">
+        <div class="emoji">🎂</div>
+        <h3>CUMPLEAPP</h3>
+        <p>VI - APSTI</p>
+      </div>
+      <div class="side-menu-item" onclick="goTo('home'); toggleMenu();"><span class="sm-icon">🏠</span><span class="sm-text">Inicio</span></div>
+      <div class="side-menu-item" onclick="goTo('lista'); toggleMenu();"><span class="sm-icon">👥</span><span class="sm-text">Mis Compañeros</span></div>
+      <div class="side-menu-item" onclick="goTo('calendario'); toggleMenu();"><span class="sm-icon">📅</span><span class="sm-text">Calendario</span></div>
+      <div class="side-menu-item" onclick="goTo('proximos'); toggleMenu();"><span class="sm-icon">🎂</span><span class="sm-text">Próximos</span></div>
+      <div class="side-menu-item" onclick="goTo('mas'); toggleMenu();"><span class="sm-icon">⭐</span><span class="sm-text">Más</span></div>
+      <div class="side-menu-item" onclick="exportar(); toggleMenu();"><span class="sm-icon">📤</span><span class="sm-text">Exportar datos</span></div>
+      <div class="side-menu-item" onclick="importar(); toggleMenu();"><span class="sm-icon">📥</span><span class="sm-text">Importar datos</span></div>
+    </div>
+
+    <!-- SPLASH -->
+    <div class="screen active" id="splash">
+      <div class="splash-hearts">
+        <div class="heart">💜</div>
+        <div class="heart">💗</div>
+        <div class="heart">💜</div>
+      </div>
+      <div class="splash-cake">🎂</div>
+      <h1 class="splash-title">CUMPLEAPP</h1>
+      <p class="splash-sub">¡Recordemos juntos<br>cada cumpleaños!</p>
+      <div class="splash-badge">VI - APSTI</div>
+      <button class="btn-inicio" onclick="goTo('home')">INICIO <span>→</span></button>
+      <div class="wave-bottom">
+        <svg viewBox="0 0 390 110" preserveAspectRatio="none" style="position:absolute;bottom:0;width:100%">
+          <path d="M0,70 Q100,35 200,60 T390,45 L390,110 L0,110 Z" fill="#EDE0F8" opacity="0.7"/>
+          <path d="M0,85 Q150,55 250,75 T390,60 L390,110 L0,110 Z" fill="#D8B4FE" opacity="0.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div class="screen" id="home">
+      <div class="app-header">
+        <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        <span class="header-title">¡ VI - APSTI</span>
+        <button class="hdr-btn" onclick="notif()">🔔</button>
+      </div>
+      <div class="scroll-content">
+        <div class="welcome-section">
+          <h2 class="welcome-title">¡Bienvenidos! 🎉</h2>
+          <p class="welcome-sub">Celebremos juntos cada fecha especial.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-number" id="stTotal">0</div><div class="stat-label">Total</div></div>
+          <div class="stat-card"><div class="stat-icon">🎓</div><div class="stat-number" id="stEst">0</div><div class="stat-label">Estudiantes</div></div>
+          <div class="stat-card"><div class="stat-icon">👔</div><div class="stat-number" id="stDoc">0</div><div class="stat-label">Docentes</div></div>
+        </div>
+        <div class="section-title">🎁 Cumpleaños de hoy</div>
+        <div id="todayBdays"></div>
+        <div class="section-title">🗓️ El siguiente cumpleaños</div>
+        <div id="nextBday"></div>
+        <button class="btn-register" onclick="openForm()">＋ Registrar integrante</button>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item active" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+        <button class="nav-item" onclick="goTo('lista')"><span class="nav-icon">👥</span><span class="nav-label">Lista</span></button>
+        <button class="nav-item" onclick="goTo('calendario')"><span class="nav-icon">📅</span><span class="nav-label">Calendario</span></button>
+        <button class="nav-item" onclick="goTo('proximos')"><span class="nav-icon">🎂</span><span class="nav-label">Próximos</span></button>
+        <button class="nav-item" onclick="goTo('mas')"><span class="nav-icon">⭐</span><span class="nav-label">Más</span></button>
+      </div>
+    </div>
+
+    <!-- LISTA -->
+    <div class="screen" id="lista">
+      <div class="app-header">
+        <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        <span class="header-title">Mis Compañeros</span>
+        <button class="hdr-btn" onclick="notif()">🔔</button>
+      </div>
+      <div class="scroll-content">
+        <div class="search-bar"><span>🔍</span><input type="text" id="searchInp" placeholder="Buscar compañero..." oninput="renderLista()"></div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-f="todos" onclick="setFilter('todos',this)">Todos</button>
+          <button class="filter-tab" data-f="estudiante" onclick="setFilter('estudiante',this)">Estudiantes</button>
+          <button class="filter-tab" data-f="docente" onclick="setFilter('docente',this)">Docentes</button>
+        </div>
+        <div class="list-header"><h3>Integrantes registrados</h3><span id="memCount">0 integrantes</span></div>
+        <div id="listaContent"></div>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+        <button class="nav-item active" onclick="goTo('lista')"><span class="nav-icon">👥</span><span class="nav-label">Lista</span></button>
+        <button class="nav-item" onclick="goTo('calendario')"><span class="nav-icon">📅</span><span class="nav-label">Calendario</span></button>
+        <button class="nav-item" onclick="goTo('proximos')"><span class="nav-icon">🎂</span><span class="nav-label">Próximos</span></button>
+        <button class="nav-item" onclick="goTo('mas')"><span class="nav-icon">⭐</span><span class="nav-label">Más</span></button>
+      </div>
+    </div>
+
+    <!-- CALENDARIO -->
+    <div class="screen" id="calendario">
+      <div class="app-header">
+        <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        <span class="header-title">Calendario</span>
+        <button class="hdr-btn" onclick="notif()">🔔</button>
+      </div>
+      <div class="scroll-content">
+        <div class="calendar-container">
+          <div class="calendar-nav">
+            <button onclick="cambiarMes(-1)">◀</button>
+            <span class="month-year" id="mesLabel"></span>
+            <button onclick="cambiarMes(1)">▶</button>
+          </div>
+          <div class="calendar-grid" id="calGrid"></div>
+          <div class="calendar-legend">
+            <div class="legend-item"><div class="legend-dot birthday"></div>Cumpleaños</div>
+            <div class="legend-item"><div class="legend-dot today"></div>Hoy</div>
+          </div>
+        </div>
+        <div class="section-title">🎂 Cumpleaños del día</div>
+        <div id="calDayBdays"></div>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+        <button class="nav-item" onclick="goTo('lista')"><span class="nav-icon">👥</span><span class="nav-label">Lista</span></button>
+        <button class="nav-item active" onclick="goTo('calendario')"><span class="nav-icon">📅</span><span class="nav-label">Calendario</span></button>
+        <button class="nav-item" onclick="goTo('proximos')"><span class="nav-icon">🎂</span><span class="nav-label">Próximos</span></button>
+        <button class="nav-item" onclick="goTo('mas')"><span class="nav-icon">⭐</span><span class="nav-label">Más</span></button>
+      </div>
+    </div>
+
+    <!-- PROXIMOS -->
+    <div class="screen" id="proximos">
+      <div class="app-header">
+        <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        <span class="header-title">Próximos Cumpleaños</span>
+        <button class="hdr-btn" onclick="notif()">🔔</button>
+      </div>
+      <div class="scroll-content">
+        <div class="upcoming-list" id="upcomingList"></div>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+        <button class="nav-item" onclick="goTo('lista')"><span class="nav-icon">👥</span><span class="nav-label">Lista</span></button>
+        <button class="nav-item" onclick="goTo('calendario')"><span class="nav-icon">📅</span><span class="nav-label">Calendario</span></button>
+        <button class="nav-item active" onclick="goTo('proximos')"><span class="nav-icon">🎂</span><span class="nav-label">Próximos</span></button>
+        <button class="nav-item" onclick="goTo('mas')"><span class="nav-icon">⭐</span><span class="nav-label">Más</span></button>
+      </div>
+    </div>
+
+    <!-- MAS -->
+    <div class="screen" id="mas">
+      <div class="app-header">
+        <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        <span class="header-title">Más</span>
+        <button class="hdr-btn" onclick="notif()">🔔</button>
+      </div>
+      <div class="scroll-content">
+        <div class="more-section">
+          <div class="more-item" onclick="openForm()"><span class="more-icon">➕</span><span class="more-text">Registrar integrante</span><span class="more-arrow">›</span></div>
+          <div class="more-item" onclick="exportar()"><span class="more-icon">📤</span><span class="more-text">Exportar datos</span><span class="more-arrow">›</span></div>
+          <div class="more-item" onclick="importar()"><span class="more-icon">📥</span><span class="more-text">Importar datos</span><span class="more-arrow">›</span></div>
+          <div class="more-item" onclick="borrarTodo()"><span class="more-icon">🗑️</span><span class="more-text">Borrar todos los datos</span><span class="more-arrow">›</span></div>
+          <div class="more-item" onclick="toast('🎂 CUMPLEAPP v1.0 — VI APSTI')"><span class="more-icon">ℹ️</span><span class="more-text">Acerca de</span><span class="more-arrow">›</span></div>
+        </div>
+        <div class="app-info">
+          <div class="logo">🎂</div>
+          <div class="name">CUMPLEAPP</div>
+          <div class="version">Versión 1.0.0 — VI APSTI</div>
+          <div class="version" style="margin-top:8px">Hecho con 💜</div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+        <button class="nav-item" onclick="goTo('lista')"><span class="nav-icon">👥</span><span class="nav-label">Lista</span></button>
+        <button class="nav-item" onclick="goTo('calendario')"><span class="nav-icon">📅</span><span class="nav-label">Calendario</span></button>
+        <button class="nav-item" onclick="goTo('proximos')"><span class="nav-icon">🎂</span><span class="nav-label">Próximos</span></button>
+        <button class="nav-item active" onclick="goTo('mas')"><span class="nav-icon">⭐</span><span class="nav-label">Más</span></button>
+      </div>
+    </div>
+
+    <!-- MODAL FORM -->
+    <div class="modal-overlay" id="modalForm">
+      <div class="modal">
+        <div class="modal-handle"></div>
+        <h2 id="formTitle">Registrar integrante</h2>
+        <div class="form-group"><label>Nombre completo</label><input type="text" id="fName" placeholder="Ej: Juan Pérez"></div>
+        <div class="form-group"><label>Fecha de nacimiento</label><input type="date" id="fBday"></div>
+        <div class="form-group"><label>Rol</label><select id="fRel"><option value="estudiante">🎓 Estudiante</option><option value="docente">👔 Docente</option></select></div>
+        <div class="form-group"><label>Notas (opcional)</label><textarea id="fNotes" placeholder="Gustos, regalo..."></textarea></div>
+        <div class="form-actions">
+          <button class="btn-cancel" onclick="closeForm()">Cancelar</button>
+          <button class="btn-save" onclick="guardar()">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DETAIL -->
+    <div class="modal-overlay" id="modalDetail">
+      <div class="modal">
+        <div class="modal-handle"></div>
+        <div id="detailBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="cumple.js"></script>
+</body>
+</html>
